@@ -1,33 +1,36 @@
 <template>
-  <div class="card">
-    <h2>➕ Create Employee</h2>
-    <form @submit="addEmp" class="form-grid">
-      <input v-model="emp.name" placeholder="Full Name" />
-      <input v-model="emp.salary" type="number" placeholder="Salary (₹)" />
-      <input v-model="emp.dept" placeholder="Department" />
-      <input v-model="emp.designation" placeholder="Designation" />
-      <button type="submit" class="btn-green">Add Employee</button>
+  <div class="card p-3 shadow">
+    <h4>Create Employee</h4>
+
+    <form @submit="addEmp">
+
+      <input v-model="emp.name" class="form-control mb-2" placeholder="Name" />
+      <input v-model="emp.salary" type="number" class="form-control mb-2" placeholder="Salary" />
+      <input v-model="emp.dept" class="form-control mb-2" placeholder="Department" />
+      <input v-model="emp.designation" class="form-control mb-2" placeholder="Designation" />
+
+      <button class="btn btn-success w-100">Add Employee</button>
+
     </form>
   </div>
 </template>
 
 <script>
 import axios from "axios";
+
 export default {
   data() {
     return {
-      emp: { name: "", salary: 0, dept: "", designation: "" }
+      emp: { name: "", salary: "", dept: "", designation: "" }
     };
   },
   methods: {
     addEmp(e) {
       e.preventDefault();
+
       axios.post("https://69f0446f112e1b968e257040.mockapi.io/api/employees", this.emp)
-        .then(() => {
-          alert("Employee added successfully!");
-          this.emp = { name: "", salary: 0, dept: "", designation: "" };
-        })
-        .catch(err => console.log(err));
+        .then(() => alert("Added"))
+        .catch(() => alert("Error"));
     }
   }
 };
